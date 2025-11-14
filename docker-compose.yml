@@ -1,0 +1,26 @@
+version: "3.8"
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: shelter
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: shelter
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
